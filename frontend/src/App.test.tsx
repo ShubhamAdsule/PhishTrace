@@ -23,14 +23,14 @@ it('shows a checking state before the first result', () => {
 it('recovers from unavailable to connected without a page reload', async () => {
   vi.mocked(checkHealth)
     .mockResolvedValueOnce({ state: 'unavailable' })
-    .mockResolvedValue({ state: 'connected', version: '0.1.0' })
+    .mockResolvedValue({ state: 'connected', version: '3.0.1' })
   render(<BackendStatus />)
 
   await act(() => vi.advanceTimersByTimeAsync(0))
   expect(screen.getByRole('status')).toHaveTextContent('Unavailable')
 
   await act(() => vi.advanceTimersByTimeAsync(10_000))
-  expect(screen.getByRole('status')).toHaveTextContent('ConnectedAPI version 0.1.0')
+  expect(screen.getByRole('status')).toHaveTextContent('ConnectedAPI version 3.0.1')
 })
 
 it('shows why a health check failed', async () => {

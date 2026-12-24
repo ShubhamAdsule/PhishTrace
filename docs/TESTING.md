@@ -2,7 +2,18 @@
 
 Windows: `powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1`
 
-## Release Windows verification (2026-12-25, reported by the project owner)
+## Version 3.0.1 Windows verification (2026-12-25, confirmed by the project owner)
+
+| Check | Result |
+| --- | --- |
+| All eight checks | Passed |
+| Backend tests | 115 passed |
+| Frontend tests | 22 passed |
+| Synthetic benchmarks | Reproduced without changes |
+
+The real-world benchmark was not part of this run.
+
+## Version 3.0.0 Windows verification (2026-12-25, reported by the project owner)
 
 | Check | Result |
 | --- | --- |

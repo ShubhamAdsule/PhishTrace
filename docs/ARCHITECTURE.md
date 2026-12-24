@@ -1,5 +1,18 @@
 # Architecture
 
+## Analysis workflow
+
+```mermaid
+flowchart LR
+    U[Upload email] --> A[Analyze] --> V[Risk verdict] --> G[Graphical breakdown] --> F[Detailed findings] --> R[Recommendations]
+    R -.-> ADV
+    subgraph ADV[Optional advanced features]
+        C[Investigation and case management]
+        P[PDF, JSON and CSV reports]
+        M[MITRE ATT&CK and playbooks]
+    end
+```
+
 ## System overview
 
 ```mermaid
@@ -8,10 +21,11 @@ flowchart LR
     V -->|proxy| A[FastAPI<br/>127.0.0.1:8000]
     A --> E[(Evidence files)]
     A --> D[(SQLite)]
-    A -.->|analyst-initiated only| T[Threat intelligence APIs]
+    A -.->|optional, confirmed lookups| T[Threat intelligence APIs]
+    A -.->|optional, unverified live| S[Splunk HTTP Event Collector]
 ```
 
-Everything runs on the analyst's computer. The only outbound traffic is threat intelligence lookups that the analyst confirms.
+Analysis runs entirely on the analyst's computer. Outbound requests happen only when the analyst starts one: a threat intelligence lookup or provider test, or a Splunk export or test event. Neither integration is needed to analyze an email.
 
 ## Modules
 
@@ -28,7 +42,7 @@ Everything runs on the analyst's computer. The only outbound traffic is threat i
 | `enrichment.py` | Provider adapters and the host allowlist |
 | `storage.py` | SQLite schema, write-once evidence |
 | `reports.py` | PDF and JSON export |
-| `frontend/src/` | Dashboard, case workspace, indicator explorer, settings |
+| `frontend/src/` | Upload, results page, advanced investigation workspace, dashboard, settings |
 | `frontend/dev-server.ts` | Port validation, `/api` proxy, Content Security Policy |
 
 ### Health check states
@@ -65,7 +79,7 @@ The original is written once and never changed. A message that cannot be parsed 
 
 SQLite, schema version 2. `cases` (analysis, assessment, checklist), `indicators` (per-case links for correlation), `assessment_history`, `enrichments` and `enrichment_history`, `splunk_exports`, `notes`, `timeline` and `audit` (append-only by trigger; rows leave only through audited case deletion), `settings`. Upgrades are additive and back the database up first.
 
-## Added modules
+## Further modules
 
 | Part | Responsibility |
 | --- | --- |

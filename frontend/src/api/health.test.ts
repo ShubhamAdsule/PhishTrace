@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { checkHealth } from './health.ts'
 
-const healthy = { status: 'ok', service: 'phishtrace-backend', version: '0.1.0' }
+const healthy = { status: 'ok', service: 'phishtrace-backend', version: '3.0.1' }
 
 function stubResponse(body: string, status = 200) {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(body, { status })))
@@ -10,7 +10,7 @@ function stubResponse(body: string, status = 200) {
 describe('checkHealth', () => {
   it('reports connected for a valid health response', async () => {
     stubResponse(JSON.stringify(healthy))
-    expect(await checkHealth()).toEqual({ state: 'connected', version: '0.1.0' })
+    expect(await checkHealth()).toEqual({ state: 'connected', version: '3.0.1' })
   })
 
   it('reports unavailable when the request cannot complete', async () => {

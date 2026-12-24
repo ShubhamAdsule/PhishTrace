@@ -1,6 +1,6 @@
 [project]
 name = "phishtrace-backend"
-version = "0.1.0"
+version = "3.0.1"
 description = "PhishTrace local API"
 requires-python = ">=3.13"
 dependencies = [

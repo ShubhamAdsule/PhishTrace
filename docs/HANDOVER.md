@@ -1,4 +1,4 @@
-# Handover
+# Handover (historical, version 2.0)
 
 > **Superseded** by [FINAL_HANDOVER.md](FINAL_HANDOVER.md). The text below is kept as history and its verification status is out of date.
 

@@ -1,7 +1,7 @@
 # Progress
 
-Last updated 2026-12-25. Last checkpoint: `805e9e2` (`v2.6.0`); later changes are not committed.
-Test results are in TESTING.md.
+Last updated 2026-12-25. Version 3.0.0 is released (tag `v3.0.0`); 3.0.1 is a maintenance release
+of the same scope. The portfolio scope is complete. Test results are in [TESTING.md](TESTING.md).
 
 | Area | Status |
 | --- | --- |
@@ -21,6 +21,11 @@ Test results are in TESTING.md.
 | PT-13 security review | Self-review only, no independent assessment |
 | PT-14 testing | Windows checks passed (2026-12-25); real-world validation limited, see REAL_WORLD_BENCHMARK.md |
 | PT-15 documentation | Done |
+
+## History
+
+> The sections below are a historical record, written at the time. Their test counts, status and
+> next steps describe that stage, not the current release.
 
 ## V2.1 refinement (2026-12-23)
 
@@ -101,3 +106,10 @@ with synthetic data. Not yet run on Windows.
 Windows verification reported by the project owner: 115 backend and 22 frontend tests, all eight checks, both synthetic benchmarks reproduced. This supersedes the "not run on Windows"
 notes above, except for the real-world benchmark, which has only run on Linux. Documentation and
 `.gitignore` were updated for publication; no application changes.
+
+## Maintenance 3.0.1 (2026-12-25)
+
+Documentation aligned with the final scope and versions set to 3.0.1. No feature, design, rule,
+threshold, scoring or dependency changes.
+The project owner confirmed Windows verification: all eight checks, 115 backend and 22 frontend
+tests passed, and the synthetic benchmarks reproduced without changes.

@@ -1,7 +1,9 @@
 # Real-world detection benchmark (V2.7)
 
+> Dated record from 2026-12-24. The rules and weights (3.0) are unchanged in 3.0.1.
+
 Run on 2026-12-24 in a Linux workspace, not on Windows. Scoring 3.0, no rule, weight or threshold
-changes. Code under test matches the PC copy of the v2.6.0 analysis files. Offline: no lookups, and
+changes. Code under test matches the v2.6.0 analysis files. Offline: no lookups, and
 the evaluation ran in an empty network namespace (`unshare -rn`).
 
 This measures the engine on two old or narrow public sources. **It is not an estimate of accuracy
@@ -118,15 +120,19 @@ Phishing samples are live malicious content, and some carry malicious attachment
 quarantine them, which changes the sample. Do this only on a machine where that is acceptable, in a
 folder outside the repository and `data/`. Never open the files in a mail client or browser.
 
+From the repository root, in PowerShell:
+
 ```powershell
-git clone https://github.com/rf-peixoto/phishing_pot D:\phish-data\pot
-git -C D:\phish-data\pot checkout 78fc6276213ebf1518f1320f01f156a654bff152
-cd D:\phish-data
+$repo = (Get-Location).Path
+$work = "$HOME\phish-data"   # any folder outside the repository
+git clone https://github.com/rf-peixoto/phishing_pot "$work\pot"
+git -C "$work\pot" checkout 78fc6276213ebf1518f1320f01f156a654bff152
+cd $work
 npm.cmd pack @stdlib/datasets-spam-assassin@0.2.3
 tar -xzf stdlib-datasets-spam-assassin-0.2.3.tgz
-cd D:\Projects\PhishTrace\backend
-.\.venv\Scripts\python.exe -m benchmark.corpora --pot D:\phish-data\pot --ham D:\phish-data\package\data --out D:\phish-data\manifest.csv
-.\.venv\Scripts\python.exe -m benchmark.realworld --manifest D:\phish-data\manifest.csv --out D:\phish-data\results.json
+cd "$repo\backend"
+.\.venv\Scripts\python.exe -m benchmark.corpora --pot "$work\pot" --ham "$work\package\data" --out "$work\manifest.csv"
+.\.venv\Scripts\python.exe -m benchmark.realworld --manifest "$work\manifest.csv" --out "$work\results.json"
 ```
 
 The run takes about 15 minutes on two cores. These Windows commands have not been run.

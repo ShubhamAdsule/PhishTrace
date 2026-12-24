@@ -1,27 +1,41 @@
 # PhishTrace
 
-A local-first phishing investigation platform for SOC Analyst L1 workflows. It is designed to take a suspicious email from intake to report: parse it safely, analyze headers and authentication results, extract IOCs, score risk with visible evidence, and manage the case.
+PhishTrace analyzes a suspicious email and shows why it looks like phishing, or what could not be checked. Upload a message and get a risk verdict, a graphical breakdown, detailed findings and recommendations. It runs on your own computer and is built around the work of a SOC Analyst L1.
 
-**Status:** portfolio release for local, single-analyst use. On Windows (25 December 2026) all eight checks passed, with 115 backend and 22 frontend tests, and the synthetic benchmarks reproduced. Seven intelligence providers returned live responses on 23 December; live Splunk export is unverified. Not verified as production ready. See [docs/FINAL_HANDOVER.md](docs/FINAL_HANDOVER.md).
+**Version 3.0.1**, detection rules 3.0. A portfolio project for local, single-analyst use. **It is not production ready and its detection is not proven:** read [Limitations](#limitations) before relying on a result.
 
 ![Analysis result for a synthetic sample](docs/images/case.png)
 
 ## How it works
 
+Upload email → Analyze → Risk verdict → Graphical breakdown → Detailed findings → Recommendations
+
 1. **Upload** an `.eml` or `.msg` file, paste its source, or pick a synthetic sample.
 2. **Analyze**: the message is parsed as inert data and scored by rules on your computer.
-3. **Read the result**: verdict, score in points out of 100 (not a probability), points by category, what was checked, recommendations and the findings with their evidence. A quiet result does not mean the email is safe.
+3. **Read the result**: verdict, score in points out of 100 (not a probability), points by category, what was checked, the findings with their evidence, and what to do next. A quiet result does not mean the email is safe.
 
-Threat intelligence lookups are started from the result, and nothing is sent until you confirm. **Advanced investigation** holds the case workflow, evidence views and exports. See the [user guide](docs/USER_GUIDE.md).
+See the [user guide](docs/USER_GUIDE.md).
 
-## Features
+## Core features
 
 - `.eml`, `.msg` and pasted-source intake with SHA-256 evidence handling
 - Static analysis of headers, links, HTML, attachments, PDFs, Office files and QR codes
 - Explainable risk score with separate confidence and coverage
-- Case workflow, indicator correlation, evidence graph, ATT&CK mappings, playbooks
-- Optional, confirmed threat intelligence lookups and Splunk export
-- PDF, JSON and CSV reports
+- Results page with verdict, charts, findings and recommendations
+
+## Optional advanced features
+
+None of these is needed to analyze an email. They are reached from the result page under **Advanced investigation** or from the navigation.
+
+- **Threat intelligence** lookups. Needs network access, and some providers need your own key. Nothing is sent until you confirm.
+- **Case management**: status, notes, assignment, history, indicator correlation, evidence graph
+- **Reports**: PDF, JSON and CSV
+- **MITRE ATT&CK** mappings and investigation playbooks
+- **Splunk export**. See [Splunk export](#splunk-export-optional).
+
+## Splunk export (optional)
+
+A case summary can be sent to a Splunk HTTP Event Collector. This export is **not verified against a live Splunk server** and is not required to install PhishTrace or analyze email. To configure it, see the Splunk settings in [`.env.example`](.env.example).
 
 ## Stack
 
@@ -103,7 +117,7 @@ Edit `.env` in the repository root. It is ignored by Git.
 | `PHISHTRACE_URLHAUS_AUTH_KEY` | empty | Enables URLhaus lookups |
 | `PHISHTRACE_PHISHTANK_APP_KEY` | empty | Optional; raises PhishTank's rate limit |
 
-Splunk variables are listed in [docs/SPLUNK_INTEGRATION.md](docs/SPLUNK_INTEGRATION.md).
+No key or Splunk setting is required.
 
 Restart the backend after editing `.env`. Check each provider's terms before using a free key for work; they can restrict commercial use. An existing `.env` is not overwritten by setup, so copy new variables from `.env.example`.
 
@@ -122,12 +136,15 @@ Restart the backend after editing `.env`. Check each provider's terms before usi
 - [User guide](docs/USER_GUIDE.md)
 - [Detection engine](docs/DETECTION_ENGINE.md)
 - [Threat intelligence](docs/THREAT_INTELLIGENCE.md)
-- [Splunk](docs/SPLUNK_INTEGRATION.md)
 - [Testing](docs/TESTING.md)
 - [Synthetic benchmark](docs/DETECTION_BENCHMARK.md)
 - [Real-world benchmark](docs/REAL_WORLD_BENCHMARK.md) and [parser diagnostics](docs/PARSER_DIAGNOSTICS.md)
 - [Final handover](docs/FINAL_HANDOVER.md)
 - [Changelog](CHANGELOG.md)
+
+## Verification
+
+Seven intelligence providers returned live responses in a Windows run on 23 December 2026. That shows connectivity, not that their answers or PhishTrace's verdicts are accurate. Test results by version are in [Testing](docs/TESTING.md).
 
 ## Limitations
 

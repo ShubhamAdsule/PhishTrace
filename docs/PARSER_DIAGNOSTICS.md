@@ -1,5 +1,7 @@
 # V2.8A: real-world parser diagnostics
 
+> Dated record from 2026-12-24.
+
 Run on 2026-12-24 on Linux, not Windows. Same 209 phishing and 210 legitimate messages and pinned
 sources as [REAL_WORLD_BENCHMARK.md](REAL_WORLD_BENCHMARK.md). No rule, weight, threshold or parsing
 limit changed. Evaluation ran with no network access.
@@ -82,8 +84,8 @@ guard against overfitting. It is not a fresh test.
 | Option | Freshness and limits |
 |---|---|
 | Phishing Pot samples never reviewed (about 13,600 of 14,182 files) or added after commit `78fc627` | Unseen messages, same honeypot and possible shared campaigns; exclude any campaign already seen. Non-commercial |
-| Nazario corpus, recent years (CC BY 4.0) | A different collector; needs the host to be reachable or a download by you |
-| Your own recent mail, or volunteers' with written consent, exported as `.eml` | Best source of modern legitimate mail with authentication results. Keep local, never commit, report only totals |
+| Nazario corpus, recent years (CC BY 4.0) | A different collector; needs the host to be reachable or a manual download |
+| The analyst's own recent mail, or volunteers' with written consent, exported as `.eml` | Best source of modern legitimate mail with authentication results. Keep local, never commit, report only totals |
 | Recent public mailing-list archives | Modern but narrow; header completeness and terms not checked |
 
 For modern legitimate mail, include receipts, password resets, security alerts, invoices and

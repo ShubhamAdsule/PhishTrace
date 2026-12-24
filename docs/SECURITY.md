@@ -50,6 +50,7 @@ Still to be confirmed against realistic samples:
 | MIME nesting depth | 10 |
 | MIME parts | 200 |
 | Total header size | 256 KB |
+| Body text analyzed | 200,000 characters; later links are missed |
 | Parsing time | 10 seconds |
 
 A message over the size, header or time limit is rejected. Depth and part limits produce a result marked partial that says which limit was reached.
@@ -71,7 +72,7 @@ Use only synthetic, sanitized messages with reserved names and addresses: `examp
 - Multi-user access and authentication; the application must not be exposed to a network
 - Dynamic analysis or sandbox detonation
 
-## Added in version 2
+## Controls added in version 2
 
 | Area | Control |
 | --- | --- |

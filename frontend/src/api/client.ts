@@ -33,7 +33,7 @@ async function send(path: string, init?: RequestInit): Promise<Response> {
 
 /**
  * Responses come from our own same-origin API, typed by Pydantic. Only the top-level shape
- * is checked here; see CLAUDE.md.
+ * is checked here.
  */
 async function json<T>(path: string, keys: string[], init?: RequestInit): Promise<T> {
   const body: unknown = await (await send(path, init)).json().catch(() => null)

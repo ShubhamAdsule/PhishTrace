@@ -1,14 +1,19 @@
-# Final handover (portfolio release, 2026-12-25)
+# Final handover (version 3.0.1)
 
 ## Status
 Portfolio release for local, single-analyst use. **Not verified as production ready.**
-Last tagged checkpoint: `v2.6.0` (`805e9e2`).
+Version 3.0.0 was released on 25 December 2026 (tag `v3.0.0`). 3.0.1 is a maintenance update
+(documentation and version numbers) with no change to analysis or scoring.
 
-### Windows verification, 25 December 2026 (reported by the project owner)
+### Version 3.0.1 Windows verification, 25 December 2026 (confirmed by the project owner)
+- All eight checks, 115 backend and 22 frontend tests passed; synthetic benchmarks reproduced
+  without changes.
+
+### Version 3.0.0 Windows verification, 25 December 2026 (reported by the project owner)
 - 115 backend and 22 frontend tests, all eight checks, both synthetic benchmarks reproduced.
 - The real-world benchmark was run on Linux only.
 
-### Changes since v2.6.0
+### Changes in 3.0.0 since 2.6.0
 - Workflow: **Analyze email** (upload), then a results page with verdict, risk breakdown, findings and
   recommendations. **Advanced investigation** holds the workspace. Scoring is unchanged (3.0).
 - Parser fixes for 8-bit headers and malformed From headers (`PARSER_DIAGNOSTICS.md`).
@@ -30,6 +35,11 @@ Last tagged checkpoint: `v2.6.0` (`805e9e2`).
   scoring (`scoring.py`), case storage (`cases.py`, `storage.py`). Lookups run only on request.
 - Data: `data/phishtrace.db` and `data/evidence/<sha256>.eml`.
 - Detail: `ARCHITECTURE.md`, `DETECTION_ENGINE.md`.
+
+## Scope
+Core: upload, analyze, risk verdict, graphical breakdown, detailed findings and recommendations.
+Everything else is optional. Splunk export is not verified live and is not needed to install or use
+PhishTrace.
 
 ## Completed
 Ingestion (.eml, .msg), header and authentication analysis, static URL, HTML and attachment
@@ -91,7 +101,7 @@ One reviewer labelled the phishing, and the set has been used to find parser def
 development figures. The synthetic results greatly overstate detection.
 
 ## Windows
-From `D:\Projects\PhishTrace` in PowerShell:
+From the repository root in PowerShell:
 
 | Task | Command |
 |---|---|
@@ -101,36 +111,33 @@ From `D:\Projects\PhishTrace` in PowerShell:
 | Start | `.\scripts\dev.ps1`, then open `http://127.0.0.1:5173` |
 | Stop | Ctrl+C in that window |
 
-Verified on 25 December 2026: 115 backend and 22 frontend tests. Put keys only in `.env` (see `.env.example`).
+Put keys only in `.env` (see `.env.example`).
 
 ## Backup and recovery
 Stop the app first. Back up to a folder outside the repository:
 
-    Copy-Item D:\Projects\PhishTrace\data D:\PhishTraceBackups\data-$(Get-Date -Format yyyyMMdd-HHmm) -Recurse
+    New-Item -ItemType Directory -Force ..\PhishTraceBackups | Out-Null
+    Copy-Item .\data ..\PhishTraceBackups\data-$(Get-Date -Format yyyyMMdd-HHmm) -Recurse
 
 To restore: stop the app, rename the current `data` folder (keep it), copy the backup to `data`,
 start the app and run the integrity check on a few cases. Back up `.env` separately and securely.
 
-## Remaining work
-1. **High:** back up `data`; confirm existing cases open in the running application.
-2. **High:** review verdicts on sanitized mail of your own, especially false positives.
-3. Medium: decide how to handle the 200,000-character body limit.
-4. Medium: analyze the sender and headers of attached emails; detect callback scams.
-5. Medium: improve recall, measured on new messages not used for design.
-6. Medium: run `npm audit` and `pip-audit`.
-7. Low: encryption at rest, a backup script, archive listing for RAR and 7z.
-8. Deferred: Splunk verification against a real collector. The interface is frozen.
+## Open items
+The portfolio scope is complete. Known gaps, none scheduled:
+- The 200,000-character body limit can hide links.
+- Detection has not been measured on modern or representative mail.
+- `npm audit` and `pip-audit` have not been re-run since 22 December 2026.
+- Splunk export has not been tested against a real server.
 
-## Instructions for the next coding agent
-1. Read this file, then `ARCHITECTURE.md`, `DETECTION_ENGINE.md`, `SECURITY.md`, `TESTING.md`,
-   `REAL_WORLD_BENCHMARK.md`, `PARSER_DIAGNOSTICS.md`.
-2. Do not read or change `.env` or real data in `data/`. Use synthetic messages with reserved domains.
-3. No live lookups, commits or pushes without the owner's approval. No UI redesign.
-4. From `backend`: `ruff check .`, `ruff format --check .`, `mypy`, `pytest`, `python -m benchmark`
-   (use `.venv\Scripts\python -m ...`). From `frontend`: `npm run lint`, `typecheck`, `test`, `build`.
-5. Scoring changes: bump `RULE_VERSION`, keep earlier versions reproducible, and add new rule IDs
-   without changing what stored findings mean.
-6. Never edit `benchmark/corpus.py` or `holdout.py` to improve a score. The holdout has now been seen,
-   so write a fresh one before further tuning. Record a new baseline (`--save`) only for an intended change.
-7. Schema changes need an additive migration with a backup first.
-8. Report only checks that were actually run, and state the platform.
+Possible research is listed in [ROADMAP.md](ROADMAP.md).
+
+## Maintenance notes
+- Use synthetic messages with reserved domains for testing. Never commit real mail, `.env` or `data/`.
+- Checks, from `backend`: `ruff check .`, `ruff format --check .`, `mypy`, `pytest`,
+  `python -m benchmark` (using `.venv\Scripts\python -m ...`). From `frontend`: `npm run lint`,
+  `typecheck`, `test`, `build`.
+- Scoring changes need a new `RULE_VERSION`, earlier versions must stay reproducible, and new rule
+  IDs must not change what stored findings mean.
+- Do not edit `benchmark/corpus.py` or `holdout.py` to improve a score. The holdout has been seen, so
+  write a fresh one before any further tuning. Use `--save` only for an intended change.
+- Schema changes need an additive migration with a backup first.
