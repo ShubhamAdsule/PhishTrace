@@ -1,0 +1,60 @@
+# Secrets
+.env
+.env.*
+.env-*
+.env~
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# Evidence: uploaded emails must never be committed
+*.eml
+*.msg
+*.mbox
+# Exception: synthetic, sanitized fixtures only
+!/backend/tests/fixtures/**/*.eml
+
+# Local data and generated artifacts
+/data/
+/uploads/
+/reports/
+/exports/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.log
+
+# Editor and OS
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini
+.DS_Store
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Backups, and reports downloaded from the app
+*.bak
+/backups/
+/data-backup*
+phishtrace-case-*

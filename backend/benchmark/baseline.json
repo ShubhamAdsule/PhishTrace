@@ -1,0 +1,590 @@
+{
+ "corpus_sha256": "0e93084687326c0c961da1318bf45a7f9b1374ea11ff0c0937912a8e29f34310",
+ "rule_version": "3.0",
+ "metrics": [
+  {
+   "threshold": 35,
+   "tp": 18,
+   "fp": 0,
+   "fn": 2,
+   "tn": 20,
+   "precision": 1.0,
+   "recall": 0.9,
+   "f1": 0.947
+  },
+  {
+   "threshold": 65,
+   "tp": 5,
+   "fp": 0,
+   "fn": 15,
+   "tn": 20,
+   "precision": 1.0,
+   "recall": 0.25,
+   "f1": 0.4
+  }
+ ],
+ "results": [
+  {
+   "id": "L01",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "L02",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "L03",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "L04",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "L05",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "L06",
+   "label": "legitimate",
+   "score": 7,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-001": 7
+   }
+  },
+  {
+   "id": "L07",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "L08",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "L09",
+   "label": "legitimate",
+   "score": 10,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-002": 10
+   }
+  },
+  {
+   "id": "L10",
+   "label": "legitimate",
+   "score": 10,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-002": 10
+   }
+  },
+  {
+   "id": "L11",
+   "label": "legitimate",
+   "score": 7,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-001": 7
+   }
+  },
+  {
+   "id": "L12",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "L13",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "L14",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "L15",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "L16",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "L17",
+   "label": "legitimate",
+   "score": 8,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "ATT-009": 8
+   }
+  },
+  {
+   "id": "L18",
+   "label": "legitimate",
+   "score": 15,
+   "verdict": "low_risk",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "SND-001": 15
+   }
+  },
+  {
+   "id": "L19",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "L20",
+   "label": "legitimate",
+   "score": 12,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "AUTH-001": 12
+   }
+  },
+  {
+   "id": "P01",
+   "label": "phishing",
+   "score": 83,
+   "verdict": "likely_phishing",
+   "confidence": "medium",
+   "parsing": "completed",
+   "rules": {
+    "CRD-001": 35,
+    "AUTH-003": 25,
+    "URL-001": 10,
+    "URL-002": 0,
+    "LNK-001": 0,
+    "AUTH-001": 6,
+    "TXT-001": 7,
+    "URL-012": 0
+   }
+  },
+  {
+   "id": "P02",
+   "label": "phishing",
+   "score": 35,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "CRD-001": 35,
+    "TXT-002": 0
+   }
+  },
+  {
+   "id": "P03",
+   "label": "phishing",
+   "score": 35,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "CRD-001": 35
+   }
+  },
+  {
+   "id": "P04",
+   "label": "phishing",
+   "score": 81,
+   "verdict": "likely_phishing",
+   "confidence": "high",
+   "parsing": "completed",
+   "rules": {
+    "ATT-005": 25,
+    "AUTH-003": 25,
+    "ATX-001": 15,
+    "AUTH-001": 6,
+    "TXT-002": 10
+   }
+  },
+  {
+   "id": "P05",
+   "label": "phishing",
+   "score": 35,
+   "verdict": "suspicious",
+   "confidence": "medium",
+   "parsing": "completed",
+   "rules": {
+    "HTM-001": 25,
+    "HTM-002": 0,
+    "TXT-002": 10
+   }
+  },
+  {
+   "id": "P06",
+   "label": "phishing",
+   "score": 62,
+   "verdict": "suspicious",
+   "confidence": "medium",
+   "parsing": "completed",
+   "rules": {
+    "CRD-001": 35,
+    "SND-004": 20,
+    "TXT-001": 7
+   }
+  },
+  {
+   "id": "P07",
+   "label": "phishing",
+   "score": 62,
+   "verdict": "suspicious",
+   "confidence": "medium",
+   "parsing": "completed",
+   "rules": {
+    "CRD-001": 35,
+    "IMP-001": 20,
+    "TXT-001": 7
+   }
+  },
+  {
+   "id": "P08",
+   "label": "phishing",
+   "score": 38,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "URL-002": 20,
+    "LNK-001": 15,
+    "URL-012": 3
+   }
+  },
+  {
+   "id": "P09",
+   "label": "phishing",
+   "score": 66,
+   "verdict": "likely_phishing",
+   "confidence": "medium",
+   "parsing": "completed",
+   "rules": {
+    "CRD-001": 35,
+    "AUTH-003": 25,
+    "AUTH-001": 6
+   }
+  },
+  {
+   "id": "P10",
+   "label": "phishing",
+   "score": 25,
+   "verdict": "low_risk",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "URL-001": 25
+   }
+  },
+  {
+   "id": "P11",
+   "label": "phishing",
+   "score": 45,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "URL-003": 25,
+    "URL-002": 20,
+    "URL-012": 0
+   }
+  },
+  {
+   "id": "P12",
+   "label": "phishing",
+   "score": 40,
+   "verdict": "suspicious",
+   "confidence": "medium",
+   "parsing": "completed",
+   "rules": {
+    "SND-007": 20,
+    "URL-004": 20
+   }
+  },
+  {
+   "id": "P13",
+   "label": "phishing",
+   "score": 87,
+   "verdict": "likely_phishing",
+   "confidence": "medium",
+   "parsing": "completed",
+   "rules": {
+    "ATT-006": 35,
+    "AUTH-003": 25,
+    "AUTH-001": 6,
+    "ATT-009": 8,
+    "TXT-001": 7,
+    "TXT-003": 6
+   }
+  },
+  {
+   "id": "P14",
+   "label": "phishing",
+   "score": 40,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "ATT-004": 25,
+    "ATX-001": 15
+   }
+  },
+  {
+   "id": "P15",
+   "label": "phishing",
+   "score": 45,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "ATT-001": 45,
+    "ATT-002": 0
+   }
+  },
+  {
+   "id": "P16",
+   "label": "phishing",
+   "score": 35,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "BEC-003": 35,
+    "TXT-003": 0
+   }
+  },
+  {
+   "id": "P17",
+   "label": "phishing",
+   "score": 50,
+   "verdict": "suspicious",
+   "confidence": "medium",
+   "parsing": "completed",
+   "rules": {
+    "BEC-001": 35,
+    "SND-001": 15,
+    "TXT-003": 0
+   }
+  },
+  {
+   "id": "P18",
+   "label": "phishing",
+   "score": 35,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "BEC-002": 35,
+    "TXT-003": 0
+   }
+  },
+  {
+   "id": "P19",
+   "label": "phishing",
+   "score": 85,
+   "verdict": "likely_phishing",
+   "confidence": "high",
+   "parsing": "completed",
+   "rules": {
+    "BEC-001": 35,
+    "AUTH-003": 25,
+    "SND-001": 15,
+    "AUTH-001": 6,
+    "AUTH-002": 4
+   }
+  },
+  {
+   "id": "P20",
+   "label": "phishing",
+   "score": 7,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-001": 7
+   }
+  },
+  {
+   "id": "A01",
+   "label": "ambiguous",
+   "score": 45,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "CRD-001": 35,
+    "URL-002": 10,
+    "LNK-001": 0,
+    "URL-012": 0
+   }
+  },
+  {
+   "id": "A02",
+   "label": "ambiguous",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "A03",
+   "label": "ambiguous",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "A04",
+   "label": "ambiguous",
+   "score": 3,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "RTE-002": 3
+   }
+  },
+  {
+   "id": "A05",
+   "label": "ambiguous",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "A06",
+   "label": "ambiguous",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "A07",
+   "label": "ambiguous",
+   "score": 16,
+   "verdict": "inconclusive",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "SND-006": 10,
+    "RTE-002": 3,
+    "RTE-004": 3
+   }
+  },
+  {
+   "id": "A08",
+   "label": "ambiguous",
+   "score": 16,
+   "verdict": "inconclusive",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "SND-006": 10,
+    "RTE-002": 3,
+    "RTE-004": 3
+   }
+  },
+  {
+   "id": "A09",
+   "label": "ambiguous",
+   "score": 6,
+   "verdict": "inconclusive",
+   "confidence": "low",
+   "parsing": "partial",
+   "rules": {
+    "RTE-002": 3,
+    "RTE-004": 3
+   }
+  },
+  {
+   "id": "A10",
+   "label": "ambiguous",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  }
+ ]
+}

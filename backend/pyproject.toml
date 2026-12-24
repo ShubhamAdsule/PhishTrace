@@ -1,0 +1,50 @@
+[project]
+name = "phishtrace-backend"
+version = "0.1.0"
+description = "PhishTrace local API"
+requires-python = ">=3.13"
+dependencies = [
+    "certifi>=2026.11.20",
+    "fastapi",
+    "pydantic",
+    "pydantic-settings",
+    "olefile>=0.47",
+    "zxing-cpp>=2.3",
+    "pillow>=13",
+    "reportlab",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2",
+    "mypy",
+    "pytest",
+    "ruff",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers --strict-config"
+filterwarnings = ["error"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+# S = flake8-bandit security rules.
+select = ["E", "F", "W", "I", "B", "UP", "S", "ANN", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+strict = true
+files = ["phishtrace", "tests", "benchmark"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["reportlab.*"]
+ignore_missing_imports = true

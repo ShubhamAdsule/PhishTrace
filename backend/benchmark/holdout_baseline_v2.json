@@ -1,0 +1,443 @@
+{
+ "corpus_sha256": "f9899c63f13259e45e715c2dd57d69fb9f7c5bbce24490950bb14cf74492665d",
+ "rule_version": "2.0",
+ "metrics": [
+  {
+   "threshold": 35,
+   "tp": 5,
+   "fp": 1,
+   "fn": 15,
+   "tn": 19,
+   "precision": 0.833,
+   "recall": 0.25,
+   "f1": 0.385
+  },
+  {
+   "threshold": 65,
+   "tp": 0,
+   "fp": 0,
+   "fn": 20,
+   "tn": 20,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0
+  }
+ ],
+ "results": [
+  {
+   "id": "HP01",
+   "label": "phishing",
+   "score": 10,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-002": 10
+   }
+  },
+  {
+   "id": "HP02",
+   "label": "phishing",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HP03",
+   "label": "phishing",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HP04",
+   "label": "phishing",
+   "score": 10,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-002": 10
+   }
+  },
+  {
+   "id": "HP05",
+   "label": "phishing",
+   "score": 35,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "SND-004": 20,
+    "SND-009": 15
+   }
+  },
+  {
+   "id": "HP06",
+   "label": "phishing",
+   "score": 20,
+   "verdict": "low_risk",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "URL-005": 20
+   }
+  },
+  {
+   "id": "HP07",
+   "label": "phishing",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HP08",
+   "label": "phishing",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HP09",
+   "label": "phishing",
+   "score": 6,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-003": 6
+   }
+  },
+  {
+   "id": "HP10",
+   "label": "phishing",
+   "score": 7,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-001": 7
+   }
+  },
+  {
+   "id": "HP11",
+   "label": "phishing",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HP12",
+   "label": "phishing",
+   "score": 35,
+   "verdict": "suspicious",
+   "confidence": "medium",
+   "parsing": "completed",
+   "rules": {
+    "URL-001": 25,
+    "TXT-002": 10
+   }
+  },
+  {
+   "id": "HP13",
+   "label": "phishing",
+   "score": 25,
+   "verdict": "low_risk",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "ATT-004": 25
+   }
+  },
+  {
+   "id": "HP14",
+   "label": "phishing",
+   "score": 43,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "ATT-006": 35,
+    "ATT-009": 8
+   }
+  },
+  {
+   "id": "HP15",
+   "label": "phishing",
+   "score": 45,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "ATT-001": 45,
+    "ATT-002": 0
+   }
+  },
+  {
+   "id": "HP16",
+   "label": "phishing",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HP17",
+   "label": "phishing",
+   "score": 54,
+   "verdict": "suspicious",
+   "confidence": "medium",
+   "parsing": "completed",
+   "rules": {
+    "AUTH-003": 25,
+    "URL-002": 20,
+    "AUTH-001": 6,
+    "URL-012": 3
+   }
+  },
+  {
+   "id": "HP18",
+   "label": "phishing",
+   "score": 15,
+   "verdict": "low_risk",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "SND-001": 15
+   }
+  },
+  {
+   "id": "HP19",
+   "label": "phishing",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HP20",
+   "label": "phishing",
+   "score": 20,
+   "verdict": "low_risk",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "URL-005": 20
+   }
+  },
+  {
+   "id": "HL01",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HL02",
+   "label": "legitimate",
+   "score": 10,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-002": 10
+   }
+  },
+  {
+   "id": "HL03",
+   "label": "legitimate",
+   "score": 10,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-002": 10
+   }
+  },
+  {
+   "id": "HL04",
+   "label": "legitimate",
+   "score": 10,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-002": 10
+   }
+  },
+  {
+   "id": "HL05",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HL06",
+   "label": "legitimate",
+   "score": 6,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-003": 6
+   }
+  },
+  {
+   "id": "HL07",
+   "label": "legitimate",
+   "score": 13,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-001": 7,
+    "TXT-003": 6
+   }
+  },
+  {
+   "id": "HL08",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HL09",
+   "label": "legitimate",
+   "score": 6,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-003": 6
+   }
+  },
+  {
+   "id": "HL10",
+   "label": "legitimate",
+   "score": 25,
+   "verdict": "low_risk",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "URL-001": 25
+   }
+  },
+  {
+   "id": "HL11",
+   "label": "legitimate",
+   "score": 25,
+   "verdict": "low_risk",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "ATT-004": 25
+   }
+  },
+  {
+   "id": "HL12",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HL13",
+   "label": "legitimate",
+   "score": 43,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "ATT-006": 35,
+    "ATT-009": 8
+   }
+  },
+  {
+   "id": "HL14",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HL15",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HL16",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HL17",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HL18",
+   "label": "legitimate",
+   "score": 7,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-001": 7
+   }
+  },
+  {
+   "id": "HL19",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HL20",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  }
+ ]
+}

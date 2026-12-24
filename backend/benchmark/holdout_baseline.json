@@ -1,0 +1,467 @@
+{
+ "corpus_sha256": "f9899c63f13259e45e715c2dd57d69fb9f7c5bbce24490950bb14cf74492665d",
+ "rule_version": "3.0",
+ "metrics": [
+  {
+   "threshold": 35,
+   "tp": 17,
+   "fp": 1,
+   "fn": 3,
+   "tn": 19,
+   "precision": 0.944,
+   "recall": 0.85,
+   "f1": 0.895
+  },
+  {
+   "threshold": 65,
+   "tp": 1,
+   "fp": 0,
+   "fn": 19,
+   "tn": 20,
+   "precision": 1.0,
+   "recall": 0.05,
+   "f1": 0.095
+  }
+ ],
+ "results": [
+  {
+   "id": "HP01",
+   "label": "phishing",
+   "score": 35,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "CRD-001": 35,
+    "TXT-002": 0
+   }
+  },
+  {
+   "id": "HP02",
+   "label": "phishing",
+   "score": 35,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "CRD-001": 35
+   }
+  },
+  {
+   "id": "HP03",
+   "label": "phishing",
+   "score": 35,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "CRD-001": 35
+   }
+  },
+  {
+   "id": "HP04",
+   "label": "phishing",
+   "score": 35,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "CRD-001": 35,
+    "TXT-002": 0
+   }
+  },
+  {
+   "id": "HP05",
+   "label": "phishing",
+   "score": 35,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "SND-004": 20,
+    "SND-009": 15
+   }
+  },
+  {
+   "id": "HP06",
+   "label": "phishing",
+   "score": 40,
+   "verdict": "suspicious",
+   "confidence": "medium",
+   "parsing": "completed",
+   "rules": {
+    "IMP-001": 20,
+    "URL-005": 20
+   }
+  },
+  {
+   "id": "HP07",
+   "label": "phishing",
+   "score": 20,
+   "verdict": "low_risk",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "IMP-001": 20
+   }
+  },
+  {
+   "id": "HP08",
+   "label": "phishing",
+   "score": 35,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "BEC-001": 35
+   }
+  },
+  {
+   "id": "HP09",
+   "label": "phishing",
+   "score": 35,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "BEC-002": 35,
+    "TXT-003": 0
+   }
+  },
+  {
+   "id": "HP10",
+   "label": "phishing",
+   "score": 35,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "BEC-003": 35,
+    "TXT-001": 0
+   }
+  },
+  {
+   "id": "HP11",
+   "label": "phishing",
+   "score": 35,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "BEC-001": 35
+   }
+  },
+  {
+   "id": "HP12",
+   "label": "phishing",
+   "score": 45,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "CRD-001": 35,
+    "URL-001": 10,
+    "LNK-001": 0,
+    "TXT-002": 0
+   }
+  },
+  {
+   "id": "HP13",
+   "label": "phishing",
+   "score": 40,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "ATT-004": 25,
+    "ATX-001": 15
+   }
+  },
+  {
+   "id": "HP14",
+   "label": "phishing",
+   "score": 55,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "ATT-006": 35,
+    "ATX-001": 15,
+    "ATT-009": 5
+   }
+  },
+  {
+   "id": "HP15",
+   "label": "phishing",
+   "score": 45,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "ATT-001": 45,
+    "ATT-002": 0
+   }
+  },
+  {
+   "id": "HP16",
+   "label": "phishing",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HP17",
+   "label": "phishing",
+   "score": 76,
+   "verdict": "likely_phishing",
+   "confidence": "medium",
+   "parsing": "completed",
+   "rules": {
+    "CRD-001": 35,
+    "AUTH-003": 25,
+    "URL-002": 10,
+    "LNK-001": 0,
+    "AUTH-001": 6,
+    "URL-012": 0
+   }
+  },
+  {
+   "id": "HP18",
+   "label": "phishing",
+   "score": 50,
+   "verdict": "suspicious",
+   "confidence": "medium",
+   "parsing": "completed",
+   "rules": {
+    "BEC-001": 35,
+    "SND-001": 15
+   }
+  },
+  {
+   "id": "HP19",
+   "label": "phishing",
+   "score": 35,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "CRD-001": 35
+   }
+  },
+  {
+   "id": "HP20",
+   "label": "phishing",
+   "score": 20,
+   "verdict": "low_risk",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "URL-005": 20
+   }
+  },
+  {
+   "id": "HL01",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HL02",
+   "label": "legitimate",
+   "score": 10,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-002": 10
+   }
+  },
+  {
+   "id": "HL03",
+   "label": "legitimate",
+   "score": 10,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-002": 10
+   }
+  },
+  {
+   "id": "HL04",
+   "label": "legitimate",
+   "score": 10,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-002": 10
+   }
+  },
+  {
+   "id": "HL05",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HL06",
+   "label": "legitimate",
+   "score": 6,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-003": 6
+   }
+  },
+  {
+   "id": "HL07",
+   "label": "legitimate",
+   "score": 13,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-001": 7,
+    "TXT-003": 6
+   }
+  },
+  {
+   "id": "HL08",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HL09",
+   "label": "legitimate",
+   "score": 6,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-003": 6
+   }
+  },
+  {
+   "id": "HL10",
+   "label": "legitimate",
+   "score": 25,
+   "verdict": "low_risk",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "URL-001": 25
+   }
+  },
+  {
+   "id": "HL11",
+   "label": "legitimate",
+   "score": 25,
+   "verdict": "low_risk",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "ATT-004": 25
+   }
+  },
+  {
+   "id": "HL12",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HL13",
+   "label": "legitimate",
+   "score": 43,
+   "verdict": "suspicious",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "ATT-006": 35,
+    "ATT-009": 8
+   }
+  },
+  {
+   "id": "HL14",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HL15",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HL16",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HL17",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HL18",
+   "label": "legitimate",
+   "score": 7,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {
+    "TXT-001": 7
+   }
+  },
+  {
+   "id": "HL19",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  },
+  {
+   "id": "HL20",
+   "label": "legitimate",
+   "score": 0,
+   "verdict": "no_strong_indicators",
+   "confidence": "low",
+   "parsing": "completed",
+   "rules": {}
+  }
+ ]
+}

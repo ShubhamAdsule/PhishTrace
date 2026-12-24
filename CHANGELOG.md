@@ -1,0 +1,50 @@
+# Changelog
+
+## 2.6.0 (unreleased)
+
+- Security: settings errors no longer print secrets; Splunk URLs carrying credentials are refused; deleted case content is overwritten in the database. See `docs/FINAL_HANDOVER.md`.
+- Verified on Windows (23 December 2026): all eight checks, 96 backend and 19 frontend tests, both benchmarks, scoring 3.0 in the running application, live responses from seven intelligence providers. Splunk live verification is pending.
+
+## 2.5.0 (unreleased)
+
+- Scoring rules 3.0: combination rules for credential lures, borrowed domain names, payment fraud, disguised links and risky attachments. Weights and thresholds of earlier rules are unchanged; version 2.0 still reproduces. Re-analyze a case to apply the new rules.
+
+## 2.4.0 (unreleased)
+
+- Offline detection benchmark over 50 synthetic messages (`python -m benchmark`). Scoring is unchanged; see `docs/DETECTION_BENCHMARK.md`.
+- Fixed: benchmark attachments are now byte-identical on Windows and Linux.
+
+## 2.3.0 (unreleased)
+
+- Cases collapse the main sidebar to an icon rail; section navigation can be hidden. Focus mode hides both (Escape leaves).
+- Overview: coverage cards, five key findings, all findings by collapsible category, shortened hashes with copy.
+
+## 2.2.0 (unreleased)
+
+- Investigation navigation: collapsible groups with icons; the choice is remembered.
+- Titled panels in the workspace can be folded away.
+- Graph: left-to-right layout, type icons, stronger lines, fullscreen, filter chips, full value on hover or focus.
+- Analysis coverage no longer counts threat intelligence. IOC enrichment coverage is reported separately in the workspace and reports. Risk score, verdict and confidence rules are unchanged.
+
+## 2.1.0 (unreleased)
+
+- Compact dashboard and case tables, grouped findings, combined checks and coverage, settings tabs.
+- Executable attachment warning; revised starting priority for new cases.
+- `test.ps1` uses its own pytest temporary folder.
+
+## 2.0.0 (unreleased)
+
+### Added
+- Outlook `.msg`, multi-file queue, pasted source and headers-only intake.
+- More sender, routing, URL, HTML and attachment rules; PDF, Office and QR inspection.
+- RDAP, DNS/MX and ASN lookups; bulk lookup; provider tests.
+- Scoring 2.0 with confidence, coverage, rule explanations and assessment history.
+- Case statuses, assignment, category, checklist, pagination, deletion, retention flags, audit log.
+- Indicator correlation, evidence graph, ATT&CK mappings, playbooks.
+- CSV export, defanged JSON, optional Splunk export.
+- Light theme, density setting, global search.
+
+### Changed
+- Database schema 2 (additive; a backup is written first).
+- JSON reports are defanged unless exact values are requested.
+- New dependencies: olefile, zxing-cpp, pillow (now at least 13).
