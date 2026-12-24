@@ -116,7 +116,7 @@ Set once, when a case is created: high for a likely phishing score or an attachm
 
 ## Benchmark and its limits
 
-`backend/tests/test_benchmark.py` holds a handful of synthetic messages: benign (including a newsletter and a forward), suspicious, phishing, and authentication failure alone. They were written together with the rules, so they only catch regressions. **No accuracy, false-positive or false-negative rate is known.** The brand list and wording rules are short and English only.
+`backend/tests/test_benchmark.py` holds a handful of synthetic messages: benign (including a newsletter and a forward), suspicious, phishing, and authentication failure alone. They were written together with the rules, so they only catch regressions. They give no accuracy figure; measured results and their limits are in DETECTION_BENCHMARK.md and REAL_WORLD_BENCHMARK.md. The brand list and wording rules are short and English only.
 
 ## MITRE ATT&CK
 

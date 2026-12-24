@@ -44,6 +44,23 @@ def clean(value: str, limit: int = 2000) -> str:
     return value[:limit]
 
 
+def recover_8bit(value: str) -> str:
+    """Restore raw 8-bit header bytes, which the email parser holds as lone surrogates.
+
+    UTF-8 is tried first, then Windows-1252. Without this, clean() deletes every such character.
+    """
+    if not any("\udc80" <= c <= "\udcff" for c in value):
+        return value
+    try:
+        raw = value.encode("utf-8", "surrogateescape")
+    except UnicodeEncodeError:
+        return value
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("cp1252", "replace")
+
+
 def has_bidi_control(value: str) -> bool:
     return bool(_BIDI.search(value))
 

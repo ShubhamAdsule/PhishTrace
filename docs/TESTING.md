@@ -2,6 +2,17 @@
 
 Windows: `powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1`
 
+## Release Windows verification (2026-12-25, reported by the project owner)
+
+| Check | Result |
+| --- | --- |
+| All eight checks | Passed |
+| Backend tests | 115 passed |
+| Frontend tests | 22 passed |
+| Synthetic benchmarks | Reproduced |
+
+The real-world benchmark ([REAL_WORLD_BENCHMARK.md](REAL_WORLD_BENCHMARK.md)) was run on Linux only.
+
 ## V2.6 Windows verification (2026-12-23, reported by the project owner)
 
 | Check | Result |
@@ -36,5 +47,5 @@ Pytest 52 passed, Vitest 19 passed, lint, type checks and production build clean
 
 ## Not done
 - No live Splunk verification.
-- No real-world validation of detection accuracy.
-- No real-mail corpus, no fuzzing, no load test, no screen reader or cross-browser test.
+- No representative validation of detection accuracy: only two narrow public sources, on Linux.
+- No fuzzing, no load test, no screen reader or cross-browser test.

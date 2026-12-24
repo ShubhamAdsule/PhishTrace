@@ -1,7 +1,18 @@
-# Final handover (V2.6, 2026-12-23)
+# Final handover (portfolio release, 2026-12-25)
 
 ## Status
-Release candidate for local, single-analyst use. **Not verified as production ready.**
+Portfolio release for local, single-analyst use. **Not verified as production ready.**
+Last tagged checkpoint: `v2.6.0` (`805e9e2`).
+
+### Windows verification, 25 December 2026 (reported by the project owner)
+- 115 backend and 22 frontend tests, all eight checks, both synthetic benchmarks reproduced.
+- The real-world benchmark was run on Linux only.
+
+### Changes since v2.6.0
+- Workflow: **Analyze email** (upload), then a results page with verdict, risk breakdown, findings and
+  recommendations. **Advanced investigation** holds the workspace. Scoring is unchanged (3.0).
+- Parser fixes for 8-bit headers and malformed From headers (`PARSER_DIAGNOSTICS.md`).
+- Offline real-world benchmark tooling (`REAL_WORLD_BENCHMARK.md`).
 
 ### Windows verification, 23 December 2026 (reported by the project owner)
 - 96 backend and 19 frontend tests passed; all eight checks passed.
@@ -50,8 +61,14 @@ analyst interface, offline detection benchmark.
 - Lookups send the whole indicator. A URL can contain addresses or tokens; check before confirming.
 - Pillow 13.0.0 advisory recorded in `SECURITY.md`. Dependency audits were not re-run in V2.6.
 - The V2.6 review was targeted, not a penetration test.
+- Bodies are analysed up to 200,000 characters. Links beyond that are missed, so padding can hide them.
+- Images are not read (no OCR). Non-English wording is not supported.
+- The brand list has 13 entries, and disguised letters in brand names are not normalised.
+- Cases analysed before the parser fixes keep their stored headers until analysed again.
 
 ## Detection benchmark
+Synthetic messages:
+
 | Set | Threshold | Precision | Recall | F1 | False positives |
 |---|---|---|---|---|---|
 | Original | 35 | 1.000 | 0.900 | 0.947 | 0 |
@@ -62,6 +79,16 @@ analyst interface, offline detection benchmark.
 40 labelled synthetic messages per set, one author for messages and rules, English wording. Rules
 were designed against the original set. These figures do not estimate real-world accuracy.
 Holdout precision is below the 95% engineering target.
+
+Public real mail (209 honeypot phishing, 210 legitimate from 2002; after the parser fixes):
+
+| Threshold | Precision | Recall | F1 | False-positive rate |
+|---|---|---|---|---|
+| 35 | 0.748 | 0.397 | 0.519 | 0.133 |
+| 65 | 0.917 | 0.053 | 0.100 | 0.005 |
+
+One reviewer labelled the phishing, and the set has been used to find parser defects, so these are
+development figures. The synthetic results greatly overstate detection.
 
 ## Windows
 From `D:\Projects\PhishTrace` in PowerShell:
@@ -74,7 +101,7 @@ From `D:\Projects\PhishTrace` in PowerShell:
 | Start | `.\scripts\dev.ps1`, then open `http://127.0.0.1:5173` |
 | Stop | Ctrl+C in that window |
 
-Verified on 23 December 2026: 96 backend and 19 frontend tests. Put keys only in `.env` (see `.env.example`).
+Verified on 25 December 2026: 115 backend and 22 frontend tests. Put keys only in `.env` (see `.env.example`).
 
 ## Backup and recovery
 Stop the app first. Back up to a folder outside the repository:
@@ -87,14 +114,16 @@ start the app and run the integrity check on a few cases. Back up `.env` separat
 ## Remaining work
 1. **High:** back up `data`; confirm existing cases open in the running application.
 2. **High:** review verdicts on sanitized mail of your own, especially false positives.
-3. Medium: analyze the sender and headers of attached emails; detect callback scams.
-4. Medium: improve recall at threshold 65, measured on new messages not used for design.
-5. Medium: run `npm audit` and `pip-audit`.
-6. Low: encryption at rest, a backup script, archive listing for RAR and 7z.
-7. Deferred: Splunk verification against a real collector. The interface is frozen.
+3. Medium: decide how to handle the 200,000-character body limit.
+4. Medium: analyze the sender and headers of attached emails; detect callback scams.
+5. Medium: improve recall, measured on new messages not used for design.
+6. Medium: run `npm audit` and `pip-audit`.
+7. Low: encryption at rest, a backup script, archive listing for RAR and 7z.
+8. Deferred: Splunk verification against a real collector. The interface is frozen.
 
 ## Instructions for the next coding agent
-1. Read this file, then `ARCHITECTURE.md`, `DETECTION_ENGINE.md`, `SECURITY.md`, `TESTING.md`.
+1. Read this file, then `ARCHITECTURE.md`, `DETECTION_ENGINE.md`, `SECURITY.md`, `TESTING.md`,
+   `REAL_WORLD_BENCHMARK.md`, `PARSER_DIAGNOSTICS.md`.
 2. Do not read or change `.env` or real data in `data/`. Use synthetic messages with reserved domains.
 3. No live lookups, commits or pushes without the owner's approval. No UI redesign.
 4. From `backend`: `ruff check .`, `ruff format --check .`, `mypy`, `pytest`, `python -m benchmark`

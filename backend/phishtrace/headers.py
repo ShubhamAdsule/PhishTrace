@@ -15,6 +15,7 @@ from phishtrace.textutil import (
     has_bidi_control,
     is_non_ascii_or_punycode,
     organizational_domain,
+    recover_8bit,
 )
 
 _IP = re.compile(r"[\[\(](?:IPv6:)?([0-9a-fA-F:.]{3,45})[\]\)]")
@@ -24,17 +25,41 @@ _FAIL = {"fail", "softfail", "permerror"}
 
 def decode_value(raw: object) -> str:
     """Decode an RFC 2047 header value. Never raises on malformed input."""
-    text = str(raw)[:8000]
+    text = recover_8bit(str(raw)[:8000])
     with contextlib.suppress(ValueError, LookupError):
-        text = str(make_header(decode_header(text)))
+        if text.isascii():
+            text = str(make_header(decode_header(text)))
+        else:  # raw characters beside encoded words: decode each word on its own
+            joined = re.sub(r"\?=\s+=\?", "?==?", text)
+            text = _ENCODED_WORD.sub(lambda m: str(make_header(decode_header(m.group()))), joined)
     return clean(" ".join(text.split()), 4000)
+
+
+_ENCODED_WORD = re.compile(r"=\?[^?\s]+\?[bBqQ]\?[^?\s]*\?=")
+_QUOTED_OR_COMMENT = re.compile(r'"(?:\\.|[^"\\])*"|\([^()]*\)')
+_ANGLE_ADDRESS = re.compile(r'<\s*([^<>\s()\[\],;:"\\@]+@[^<>\s()\[\],;:"\\@]+)\s*>')
+
+
+def recover_address(value: str) -> Address | None:
+    """The single bracketed address in a header the strict parser refuses, else None.
+
+    Addresses inside quoted names or comments are ignored, and two different ones mean no answer.
+    """
+    bare = _QUOTED_OR_COMMENT.sub(" ", value[:4000])
+    found = {a.lower().rstrip("."): a for a in _ANGLE_ADDRESS.findall(bare)}
+    if len(found) != 1:
+        return None
+    address = clean(next(iter(found.values())), 320)
+    name = value.split("<", 1)[0].strip(' ",_')
+    domain = address.rsplit("@", 1)[1].lower().strip(".")
+    return Address(name=decode_value(name), address=address, domain=domain)
 
 
 def parse_addresses(values: list[str]) -> list[Address]:
     found = []
     for name, address in getaddresses(values)[:100]:
         address = clean(address, 320)
-        if "@" not in address:
+        if "@" not in address or "<" in address or ">" in address:
             if not (name or address):
                 continue
             found.append(Address(name=decode_value(name or address), address="", domain=""))

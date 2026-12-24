@@ -1,6 +1,7 @@
 # Progress
 
-Last updated 2026-12-24. Nothing has been committed or pushed. Test results are in TESTING.md.
+Last updated 2026-12-25. Last checkpoint: `805e9e2` (`v2.6.0`); later changes are not committed.
+Test results are in TESTING.md.
 
 | Area | Status |
 | --- | --- |
@@ -18,7 +19,7 @@ Last updated 2026-12-24. Nothing has been committed or pushed. Test results are 
 | PT-11 reports and exports | Done |
 | PT-12 Splunk | Done; live server unverified |
 | PT-13 security review | Self-review only, no independent assessment |
-| PT-14 testing | Windows checks passed (2026-12-23); real-world validation pending |
+| PT-14 testing | Windows checks passed (2026-12-25); real-world validation limited, see REAL_WORLD_BENCHMARK.md |
 | PT-15 documentation | Done |
 
 ## V2.1 refinement (2026-12-23)
@@ -70,3 +71,33 @@ providers returned live responses (connectivity only, not detection accuracy). T
 
 Still open: Splunk live verification, real-world validation on sanitized mail, and the limitations in
 FINAL_HANDOVER.md.
+
+## V2.7: real-world detection validation (2026-12-24)
+
+Added `benchmark.corpora` and `benchmark.realworld`, with 5 tests. No rule, weight or threshold
+changes. On 209 honeypot phishing and 210 legitimate messages from 2002: recall 0.38 at threshold 35
+and 0.05 at 65; false-positive rate 0.13 and 0.005. Limits and method: REAL_WORLD_BENCHMARK.md.
+Verified on Linux only: ruff, mypy, 101 backend tests, both synthetic benchmarks unchanged. Frontend
+untouched and not re-run.
+
+## V2.8A: parser diagnostics (2026-12-24)
+
+Fixed raw 8-bit header decoding, sender recovery from a malformed From and a garbage-address case,
+with synthetic regression tests. No rule, weight, threshold or limit changes. Real-mail recall 0.397
+at 35 (was 0.383); synthetic benchmarks unchanged. Verified on Linux only: ruff, mypy, 115 backend
+tests. Frontend untouched. Details and split plan: PARSER_DIAGNOSTICS.md.
+
+## Simplified analysis workflow (2026-12-24)
+
+Upload is now the start page (Dashboard moved to `#/dashboard`). A case opens on a results view:
+verdict, score in points with thresholds, points by category, what was checked, recommendations,
+findings, lookups and limits. The investigation workspace is behind "Advanced investigation".
+Frontend only: no backend, scoring, rule or dependency changes. Verified on Linux only: ESLint,
+TypeScript, 22 frontend tests, build, ruff, mypy, 115 backend tests, browser check at 1280 and 390 px
+with synthetic data. Not yet run on Windows.
+
+## Release preparation (2026-12-25)
+
+Windows verification reported by the project owner: 115 backend and 22 frontend tests, all eight checks, both synthetic benchmarks reproduced. This supersedes the "not run on Windows"
+notes above, except for the real-world benchmark, which has only run on Linux. Documentation and
+`.gitignore` were updated for publication; no application changes.

@@ -12,10 +12,15 @@ import NewPage from './pages/NewPage.tsx'
 import SettingsPage from './pages/SettingsPage.tsx'
 
 const NAV: { path: string; label: string; short: string; icon: IconName }[] = [
-  { path: '', label: 'Dashboard', short: 'Dashboard', icon: 'dashboard' },
-  { path: 'new', label: 'New investigation', short: 'New', icon: 'plus' },
+  { path: '', label: 'Analyze email', short: 'Analyze', icon: 'upload' },
   { path: 'cases', label: 'Cases', short: 'Cases', icon: 'cases' },
   { path: 'iocs', label: 'IOC explorer', short: 'IOCs', icon: 'iocs' },
+  {
+    path: 'dashboard',
+    label: 'Dashboard',
+    short: 'Dashboard',
+    icon: 'dashboard',
+  },
   { path: 'settings', label: 'Settings', short: 'Settings', icon: 'settings' },
 ]
 
@@ -164,8 +169,9 @@ export default function App() {
     }
   }, [focus])
 
-  let title: ReactNode = <h1>Dashboard</h1>
-  let page = <DashboardPage />
+  const upload = section === '' || section === 'new'
+  let title: ReactNode = <h1>Analyze email</h1>
+  let page = <NewPage />
   if (section === 'cases' && id) {
     title = (
       <p className="flex items-center gap-1.5">
@@ -180,9 +186,9 @@ export default function App() {
   } else if (section === 'cases' || section === 'search') {
     title = <h1>Cases</h1>
     page = <CasesPage key={id ?? ''} initial={section === 'search' ? (id ?? '') : ''} />
-  } else if (section === 'new') {
-    title = <h1>New investigation</h1>
-    page = <NewPage />
+  } else if (section === 'dashboard') {
+    title = <h1>Dashboard</h1>
+    page = <DashboardPage />
   } else if (section === 'iocs') {
     title = <h1>IOC explorer</h1>
     page = <IocsPage />
@@ -193,7 +199,12 @@ export default function App() {
 
   return (
     <div className="flex min-h-dvh">
-      {!focus && <Sidebar section={section === 'search' ? 'cases' : section} inCase={inCase} />}
+      {!focus && (
+        <Sidebar
+          section={section === 'search' ? 'cases' : section === 'new' ? '' : section}
+          inCase={inCase}
+        />
+      )}
       <div className="min-w-0 flex-1">
         <header className="bg-paper border-line sticky top-0 z-20 flex h-14 items-center gap-3 border-b px-4 md:px-6">
           <a href="#/" aria-label="PhishTrace home" className="md:hidden">
@@ -201,10 +212,10 @@ export default function App() {
           </a>
           <div className="mr-auto min-w-0">{title}</div>
           <HeaderTools />
-          {section !== 'new' && (
-            <a href="#/new" className="btn btn-primary hidden sm:inline-flex">
+          {!upload && (
+            <a href="#/" className="btn btn-primary hidden sm:inline-flex">
               <Icon name="plus" />
-              New investigation
+              Analyze email
             </a>
           )}
           <BackendStatus />
@@ -215,7 +226,7 @@ export default function App() {
           <FocusMode value={{ focus, setFocus }}>{page}</FocusMode>
         </main>
       </div>
-      <TabBar section={section === 'search' ? 'cases' : section} />
+      <TabBar section={section === 'search' ? 'cases' : section === 'new' ? '' : section} />
     </div>
   )
 }

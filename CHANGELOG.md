@@ -1,6 +1,13 @@
 # Changelog
 
-## 2.6.0 (unreleased)
+## Unreleased
+
+- Simpler workflow: upload, analyze, then one results page with verdict, risk breakdown, findings and recommendations. Advanced investigation is one click away; the dashboard moved in the navigation. Scoring is unchanged.
+- Fixed: non-ASCII characters lost from raw 8-bit headers, and missing sender for some malformed From headers.
+- Offline benchmark tooling for labelled public mail. Real-world recall is low; see `docs/REAL_WORLD_BENCHMARK.md`.
+- Verified on Windows (25 December 2026): all eight checks, 115 backend and 22 frontend tests, synthetic benchmarks reproduced.
+
+## 2.6.0
 
 - Security: settings errors no longer print secrets; Splunk URLs carrying credentials are refused; deleted case content is overwritten in the database. See `docs/FINAL_HANDOVER.md`.
 - Verified on Windows (23 December 2026): all eight checks, 96 backend and 19 frontend tests, both benchmarks, scoring 3.0 in the running application, live responses from seven intelligence providers. Splunk live verification is pending.

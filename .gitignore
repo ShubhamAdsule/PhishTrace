@@ -58,3 +58,18 @@ CLAUDE.local.md
 /backups/
 /data-backup*
 phishtrace-case-*
+
+# Public mail datasets and benchmark output (keep them outside the repository)
+/datasets/
+/phish-data/
+/pot/
+/package/
+phishing_pot/
+easy-ham-*/
+hard-ham-*/
+manifest*.csv
+results*.json
+*.zip
+*.7z
+*.tgz
+*.tar.gz

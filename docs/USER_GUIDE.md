@@ -1,10 +1,17 @@
 # User guide
 
-## Add a message
-**New investigation** accepts up to 10 `.eml` or `.msg` files (25 MB each) by drag and drop, pasted raw source, pasted headers only, or a synthetic sample. Each file reports its own result. A duplicate opens the existing case. Prefer `.eml`: `.msg` headers are reconstructed.
+## Analyze an email
+PhishTrace opens on **Analyze email**. Upload up to 10 `.eml` or `.msg` files (25 MB each). Raw source, headers only and synthetic samples are under the expandable sections below the upload box. One file opens its result at once; several are listed, each with its own result. A duplicate opens the existing case. Prefer `.eml`: `.msg` headers are reconstructed.
 
-## Investigate
-Start at **Overview**: verdict, score, confidence, coverage, findings and next steps. The side menu groups the rest: email, authentication, routing, content, URLs, attachments, indicators, intelligence, graph, related cases, ATT&CK, playbooks, timeline, reports.
+## Read the result
+- **Verdict and risk score.** Points from matched rules out of 100, with the thresholds marked (suspicious from 35, likely phishing from 65). The score is not a probability, and a quiet or inconclusive result does not mean the email is safe.
+- **Where the points came from** and **What was checked**: points by category, and which areas could be assessed.
+- **Recommendations** and **findings** with their evidence.
+- **Threat intelligence**: choose indicators to look up. Nothing is sent until you confirm.
+- **Limits of this result**: what the analysis could not establish.
+
+## Investigate further
+**Advanced investigation** opens the workspace; **Back to results** returns. Its side menu groups email, authentication, routing, content, URLs, attachments, indicators, intelligence, graph, related cases, ATT&CK, playbooks, timeline, reports and case management. **Triage and notes** and **Report and export** open those sections directly.
 
 Related cases share an indicator. That alone does not prove a common attacker.
 

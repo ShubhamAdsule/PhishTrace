@@ -17,6 +17,7 @@ import Indicators from '../components/Indicators.tsx'
 import Intel from '../components/Intel.tsx'
 import Manage, { Timeline } from '../components/Manage.tsx'
 import Overview from '../components/Overview.tsx'
+import Results from '../components/Results.tsx'
 import SectionNav from '../components/SectionNav.tsx'
 import { LedgerBar } from '../components/ScoreLedger.tsx'
 import {
@@ -54,6 +55,7 @@ function Workspace({
   reload: () => void
 }) {
   const [section, setSection] = useState<Section>('Overview')
+  const [advanced, setAdvanced] = useState(false)
   const [integrity, setIntegrity] = useState<boolean | null>(null)
   const { busy, error, run } = useAction()
   const { assessment, analysis } = data
@@ -65,6 +67,14 @@ function Workspace({
     setSection(next)
     const top = content.current?.getBoundingClientRect().top ?? 0
     if (top < 0) content.current?.scrollIntoView()
+  }
+  const open = (next: Section) => {
+    setAdvanced(true)
+    select(next)
+  }
+  const toggleAdvanced = () => {
+    if (advanced) setFocus(false)
+    setAdvanced(!advanced)
   }
   const counts: Partial<Record<Section, number>> = {
     URLs: analysis.urls.length,
@@ -108,23 +118,25 @@ function Workspace({
               <p className="evidence text-muted">{data.sender || 'No sender'}</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                className="btn hidden md:inline-flex"
-                aria-pressed={focus}
-                title="Hide both sidebars. Press Escape to leave."
-                onClick={() => {
-                  setFocus(!focus)
-                }}
-              >
-                <Icon name={focus ? 'collapse' : 'expand'} />
-                {focus ? 'Exit focus mode' : 'Focus mode'}
-              </button>
+              {advanced && (
+                <button
+                  type="button"
+                  className="btn hidden md:inline-flex"
+                  aria-pressed={focus}
+                  title="Hide both sidebars. Press Escape to leave."
+                  onClick={() => {
+                    setFocus(!focus)
+                  }}
+                >
+                  <Icon name={focus ? 'collapse' : 'expand'} />
+                  {focus ? 'Exit focus mode' : 'Focus mode'}
+                </button>
+              )}
               <button
                 type="button"
                 className="btn"
                 onClick={() => {
-                  select('Case management')
+                  open('Case management')
                 }}
               >
                 Triage and notes
@@ -147,55 +159,65 @@ function Workspace({
                 type="button"
                 className="btn btn-primary"
                 onClick={() => {
-                  select('Reports')
+                  open('Reports')
                 }}
               >
                 Report and export
               </button>
+              <button
+                type="button"
+                className="btn"
+                aria-expanded={advanced}
+                onClick={toggleAdvanced}
+              >
+                {advanced ? 'Back to results' : 'Advanced investigation'}
+              </button>
             </div>
           </div>
-          <dl
-            className={`tone-${VERDICTS[data.verdict].tone} border-line grid grid-cols-2 gap-3 border-y py-2.5 sm:grid-cols-4 ${section === 'Overview' ? '' : 'xl:grid-cols-6'}`}
-          >
-            <Metric label="Verdict">
-              <VerdictBadge verdict={data.verdict} overridden={data.overridden} />
-            </Metric>
-            <Metric label="Risk score">
-              <span className="text-tone text-2xl leading-none font-semibold tabular-nums">
-                {assessment.total}
-              </span>
-              <span className="text-muted text-xs"> / 100</span>
-              <div className="mt-1 max-w-40">
-                <LedgerBar assessment={assessment} />
-              </div>
-            </Metric>
-            <Metric label="Evidence confidence">
-              {data.overridden ? 'Set by analyst' : words(assessment.confidence)}
-            </Metric>
-            {section !== 'Overview' && (
-              <>
-                <Metric label="Analysis coverage">
-                  {assessment.coverage === null
-                    ? 'Not measured'
-                    : `${String(assessment.coverage)}%`}
-                  <span className="text-muted block text-xs font-normal">
-                    {analysisCounts(data)}
-                  </span>
-                </Metric>
-                <Metric label="IOC enrichment">
-                  {data.enrichment_coverage.percent === null
-                    ? 'N/A'
-                    : `${String(data.enrichment_coverage.percent)}%`}
-                  <span className="text-muted block text-xs font-normal">
-                    {enrichmentText(data)}
-                  </span>
-                </Metric>
-              </>
-            )}
-            <Metric label="Priority">
-              <PriorityBadge priority={data.priority} />
-            </Metric>
-          </dl>
+          {advanced && (
+            <dl
+              className={`tone-${VERDICTS[data.verdict].tone} border-line grid grid-cols-2 gap-3 border-y py-2.5 sm:grid-cols-4 ${section === 'Overview' ? '' : 'xl:grid-cols-6'}`}
+            >
+              <Metric label="Verdict">
+                <VerdictBadge verdict={data.verdict} overridden={data.overridden} />
+              </Metric>
+              <Metric label="Risk score">
+                <span className="text-tone text-2xl leading-none font-semibold tabular-nums">
+                  {assessment.total}
+                </span>
+                <span className="text-muted text-xs"> / 100</span>
+                <div className="mt-1 max-w-40">
+                  <LedgerBar assessment={assessment} />
+                </div>
+              </Metric>
+              <Metric label="Evidence confidence">
+                {data.overridden ? 'Set by analyst' : words(assessment.confidence)}
+              </Metric>
+              {section !== 'Overview' && (
+                <>
+                  <Metric label="Analysis coverage">
+                    {assessment.coverage === null
+                      ? 'Not measured'
+                      : `${String(assessment.coverage)}%`}
+                    <span className="text-muted block text-xs font-normal">
+                      {analysisCounts(data)}
+                    </span>
+                  </Metric>
+                  <Metric label="IOC enrichment">
+                    {data.enrichment_coverage.percent === null
+                      ? 'N/A'
+                      : `${String(data.enrichment_coverage.percent)}%`}
+                    <span className="text-muted block text-xs font-normal">
+                      {enrichmentText(data)}
+                    </span>
+                  </Metric>
+                </>
+              )}
+              <Metric label="Priority">
+                <PriorityBadge priority={data.priority} />
+              </Metric>
+            </dl>
+          )}
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-muted text-xs">Investigation #{data.id}</span>
             <StatusBadge status={data.status} />
@@ -216,7 +238,7 @@ function Workspace({
             </span>
           </div>
         </div>
-        {data.override && (
+        {advanced && data.override && (
           <p className="border-line border-t px-4 py-2.5">
             <span className="text-muted">{data.override.analyst}: </span>
             <span className="[overflow-wrap:anywhere]">{data.override.reason}</span>
@@ -235,45 +257,57 @@ function Workspace({
             : 'The stored file does not match its SHA-256. Treat this evidence as altered.'}
         </p>
       )}
-      <div
-        className={`grid items-start gap-4 ${focus ? '' : navHidden ? 'lg:grid-cols-[2.75rem_minmax(0,1fr)]' : 'lg:grid-cols-[14rem_minmax(0,1fr)]'}`}
-      >
-        <SectionNav
-          current={section}
-          onSelect={select}
-          counts={counts}
-          hidden={navHidden}
-          onHidden={setNavHidden}
+      {!advanced && (
+        <Results
+          data={data}
+          onLookups={() => {
+            open('IOC explorer')
+          }}
         />
-        <section ref={content} aria-label={section} className="min-w-0 scroll-mt-20 space-y-4">
-          <header className="border-line flex items-center gap-3 border-b pb-2">
-            <span className="bg-accent/10 text-accent rounded-md p-2">
-              <Icon name={GROUPS.find((g) => g.sections.some((n) => n === section))?.icon ?? 'file'} />
-            </span>
-            <h2 className="text-lg">{section}</h2>
-          </header>
-          <Collapsible value={true} key={section}>
-            {views[section]()}
-          </Collapsible>
-          <nav aria-label="Previous and next section" className="flex justify-between gap-2">
-            {[-1, 1].map((step) => {
-              const next = ORDER[ORDER.indexOf(section) + step]
-              return next ? (
-                <button
-                  key={step}
-                  type="button"
-                  className={`btn ${step === 1 ? 'ml-auto' : ''}`}
-                  onClick={() => {
-                    select(next)
-                  }}
-                >
-                  {step === 1 ? 'Next' : 'Previous'}: {next}
-                </button>
-              ) : null
-            })}
-          </nav>
-        </section>
-      </div>
+      )}
+      {advanced && (
+        <div
+          className={`grid items-start gap-4 ${focus ? '' : navHidden ? 'lg:grid-cols-[2.75rem_minmax(0,1fr)]' : 'lg:grid-cols-[14rem_minmax(0,1fr)]'}`}
+        >
+          <SectionNav
+            current={section}
+            onSelect={select}
+            counts={counts}
+            hidden={navHidden}
+            onHidden={setNavHidden}
+          />
+          <section ref={content} aria-label={section} className="min-w-0 scroll-mt-20 space-y-4">
+            <header className="border-line flex items-center gap-3 border-b pb-2">
+              <span className="bg-accent/10 text-accent rounded-md p-2">
+                <Icon
+                  name={GROUPS.find((g) => g.sections.some((n) => n === section))?.icon ?? 'file'}
+                />
+              </span>
+              <h2 className="text-lg">{section}</h2>
+            </header>
+            <Collapsible value={true} key={section}>
+              {views[section]()}
+            </Collapsible>
+            <nav aria-label="Previous and next section" className="flex justify-between gap-2">
+              {[-1, 1].map((step) => {
+                const next = ORDER[ORDER.indexOf(section) + step]
+                return next ? (
+                  <button
+                    key={step}
+                    type="button"
+                    className={`btn ${step === 1 ? 'ml-auto' : ''}`}
+                    onClick={() => {
+                      select(next)
+                    }}
+                  >
+                    {step === 1 ? 'Next' : 'Previous'}: {next}
+                  </button>
+                ) : null
+              })}
+            </nav>
+          </section>
+        </div>
+      )}
     </div>
   )
 }

@@ -2,9 +2,17 @@
 
 A local-first phishing investigation platform for SOC Analyst L1 workflows. It is designed to take a suspicious email from intake to report: parse it safely, analyze headers and authentication results, extract IOCs, score risk with visible evidence, and manage the case.
 
-**Status:** release candidate for local, single-analyst use. All checks passed on Windows on 23 December 2026 and seven intelligence providers returned live responses; live Splunk export is unverified. Not verified as production ready. See [docs/FINAL_HANDOVER.md](docs/FINAL_HANDOVER.md).
+**Status:** portfolio release for local, single-analyst use. On Windows (25 December 2026) all eight checks passed, with 115 backend and 22 frontend tests, and the synthetic benchmarks reproduced. Seven intelligence providers returned live responses on 23 December; live Splunk export is unverified. Not verified as production ready. See [docs/FINAL_HANDOVER.md](docs/FINAL_HANDOVER.md).
 
-![Dashboard with synthetic data](docs/images/dashboard.png)
+![Analysis result for a synthetic sample](docs/images/case.png)
+
+## How it works
+
+1. **Upload** an `.eml` or `.msg` file, paste its source, or pick a synthetic sample.
+2. **Analyze**: the message is parsed as inert data and scored by rules on your computer.
+3. **Read the result**: verdict, score in points out of 100 (not a probability), points by category, what was checked, recommendations and the findings with their evidence. A quiet result does not mean the email is safe.
+
+Threat intelligence lookups are started from the result, and nothing is sent until you confirm. **Advanced investigation** holds the case workflow, evidence views and exports. See the [user guide](docs/USER_GUIDE.md).
 
 ## Features
 
@@ -69,11 +77,8 @@ npm.cmd run dev
 | Health endpoint | <http://127.0.0.1:8000/api/health> |
 | OpenAPI schema | <http://127.0.0.1:8000/api/openapi.json> |
 
-## Investigate an email
+## Advanced investigation
 
-Open **New investigation**, add a message or load a synthetic sample, and start at the case Overview. See the [user guide](docs/USER_GUIDE.md).
-
-![Case overview](docs/images/case.png)
 ![Evidence graph](docs/images/graph.png)
 
 ## Test
@@ -119,10 +124,14 @@ Restart the backend after editing `.env`. Check each provider's terms before usi
 - [Threat intelligence](docs/THREAT_INTELLIGENCE.md)
 - [Splunk](docs/SPLUNK_INTEGRATION.md)
 - [Testing](docs/TESTING.md)
+- [Synthetic benchmark](docs/DETECTION_BENCHMARK.md)
+- [Real-world benchmark](docs/REAL_WORLD_BENCHMARK.md) and [parser diagnostics](docs/PARSER_DIAGNOSTICS.md)
 - [Final handover](docs/FINAL_HANDOVER.md)
 - [Changelog](CHANGELOG.md)
 - [Development instructions](CLAUDE.md)
 
 ## Limitations
 
-Single user, no authentication, no encryption at rest (use BitLocker). Header authentication results are not verified. Analysis is static; there is no sandbox. Rule weights are not calibrated on real mail.
+Single user, no authentication, no encryption at rest (use BitLocker). Header authentication results are not verified. Analysis is static; there is no sandbox.
+
+**Detection is weak on real mail.** On 209 honeypot phishing and 210 legitimate messages from 2002, the Suspicious threshold (35) caught 40% of the phishing and flagged 13% of the legitimate mail; the Likely phishing threshold (65) caught 5%. These are development figures from two narrow sources, not an accuracy estimate. Rule weights are not calibrated, wording rules are English only, the brand list is short, and links past a 200,000-character body limit are missed. Use it to support an analyst's review, never to clear a message.

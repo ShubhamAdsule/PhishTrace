@@ -68,7 +68,7 @@ it('lays out every graph node once and collapses a branch', () => {
 })
 
 it('switches theme and remembers it', () => {
-  vi.mocked(api.stats).mockReturnValue(new Promise(() => undefined))
+  vi.mocked(api.samples).mockReturnValue(new Promise(() => undefined))
   render(<App />)
 
   fireEvent.click(screen.getByRole('button', { name: 'Use light theme' }))

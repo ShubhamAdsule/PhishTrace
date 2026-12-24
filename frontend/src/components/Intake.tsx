@@ -74,77 +74,78 @@ export default function Intake() {
   }
 
   return (
-    <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-      <div className="min-w-0 space-y-4">
-        <Panel title="Upload suspicious email">
-          <div
-            className={`flex min-h-44 flex-col items-center justify-center gap-3 rounded-md border border-dashed p-5 text-center transition-colors ${
-              dragging ? 'border-accent bg-accent/10' : 'border-line-strong'
-            }`}
-            onDragOver={(e) => {
-              e.preventDefault()
-              setDragging(true)
-            }}
-            onDragLeave={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false)
-            }}
-            onDrop={(e) => {
-              e.preventDefault()
-              setDragging(false)
-              upload([...e.dataTransfer.files])
-            }}
-          >
-            <Icon name="upload" className="text-accent size-7" />
-            <p className="font-medium">Drag .eml or .msg files here</p>
-            <label className="btn btn-primary focus-within:outline-accent focus-within:outline-2 focus-within:outline-offset-2">
-              Choose files
-              <input
-                type="file"
-                multiple
-                accept=".eml,.msg,message/rfc822"
-                className="sr-only"
-                disabled={busy}
-                onChange={(e) => {
-                  upload([...(e.target.files ?? [])])
-                  e.target.value = ''
-                }}
-              />
-            </label>
-            <p className="text-muted text-xs">
-              Up to {MAX_QUEUE} files of 25 MB each. Analyzed on this computer. .msg headers are
-              reconstructed, so prefer .eml when you have it.
-            </p>
-          </div>
-          <ErrorNote message={rejected ?? sample.error} />
-          {queue.items.length > 0 && (
-            <ul className="divide-line mt-3 divide-y" aria-label="Upload queue">
-              {queue.items.map((i) => (
-                <li key={i.key} className="flex flex-wrap items-center gap-2 py-2">
-                  <span className="evidence min-w-0 flex-1">{i.file.name}</span>
-                  {i.state === 'waiting' && <Badge>Waiting</Badge>}
-                  {i.state === 'working' && <Badge tone="info">Analyzing…</Badge>}
-                  {i.state === 'failed' && (
-                    <span role="alert" className="text-bad text-xs">
-                      {i.message}
-                    </span>
-                  )}
-                  {i.result && (
-                    <>
-                      <Badge tone={VERDICTS[i.result.verdict].tone}>
-                        {VERDICTS[i.result.verdict].label}
-                      </Badge>
-                      {i.result.duplicate && <Badge tone="warn">Already uploaded</Badge>}
-                      <a className="btn" href={`#/cases/${String(i.result.id)}`}>
-                        Open case {i.result.id}
-                      </a>
-                    </>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </Panel>
-        <Panel title="Paste raw source">
+    <div className="space-y-4">
+      <Panel title="Upload email">
+        <div
+          className={`flex min-h-44 flex-col items-center justify-center gap-3 rounded-md border border-dashed p-5 text-center transition-colors ${
+            dragging ? 'border-accent bg-accent/10' : 'border-line-strong'
+          }`}
+          onDragOver={(e) => {
+            e.preventDefault()
+            setDragging(true)
+          }}
+          onDragLeave={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false)
+          }}
+          onDrop={(e) => {
+            e.preventDefault()
+            setDragging(false)
+            upload([...e.dataTransfer.files])
+          }}
+        >
+          <Icon name="upload" className="text-accent size-7" />
+          <p className="font-medium">Drag .eml or .msg files here</p>
+          <label className="btn btn-primary focus-within:outline-accent focus-within:outline-2 focus-within:outline-offset-2">
+            Choose files
+            <input
+              type="file"
+              multiple
+              accept=".eml,.msg,message/rfc822"
+              className="sr-only"
+              disabled={busy}
+              onChange={(e) => {
+                upload([...(e.target.files ?? [])])
+                e.target.value = ''
+              }}
+            />
+          </label>
+          <p className="text-muted text-xs">
+            Up to {MAX_QUEUE} files of 25 MB each. Analyzed on this computer. .msg headers are
+            reconstructed, so prefer .eml when you have it.
+          </p>
+        </div>
+        <ErrorNote message={rejected ?? sample.error} />
+        {queue.items.length > 0 && (
+          <ul className="divide-line mt-3 divide-y" aria-label="Upload queue">
+            {queue.items.map((i) => (
+              <li key={i.key} className="flex flex-wrap items-center gap-2 py-2">
+                <span className="evidence min-w-0 flex-1">{i.file.name}</span>
+                {i.state === 'waiting' && <Badge>Waiting</Badge>}
+                {i.state === 'working' && <Badge tone="info">Analyzing…</Badge>}
+                {i.state === 'failed' && (
+                  <span role="alert" className="text-bad text-xs">
+                    {i.message}
+                  </span>
+                )}
+                {i.result && (
+                  <>
+                    <Badge tone={VERDICTS[i.result.verdict].tone}>
+                      {VERDICTS[i.result.verdict].label}
+                    </Badge>
+                    {i.result.duplicate && <Badge tone="warn">Already uploaded</Badge>}
+                    <a className="btn" href={`#/cases/${String(i.result.id)}`}>
+                      Open case {i.result.id}
+                    </a>
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
+      <details className="panel">
+        <summary className="cursor-pointer px-4 py-3">Paste raw source instead</summary>
+        <div className="px-4 pb-4">
           <form
             className="space-y-2"
             onSubmit={(e) => {
@@ -184,9 +185,10 @@ export default function Intake() {
               </p>
             </div>
           </form>
-        </Panel>
-      </div>
-      <Panel title="Synthetic samples" flush>
+        </div>
+      </details>
+      <details className="panel">
+        <summary className="cursor-pointer px-4 py-3">Try a synthetic sample</summary>
         <ErrorNote message={samples.error} onRetry={samples.reload} />
         <ul className="divide-line divide-y">
           {samples.data?.map((s) => (
@@ -209,7 +211,7 @@ export default function Intake() {
             </li>
           ))}
         </ul>
-      </Panel>
+      </details>
     </div>
   )
 }

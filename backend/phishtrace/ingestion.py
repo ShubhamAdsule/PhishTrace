@@ -10,7 +10,7 @@ from typing import cast
 
 from phishtrace import content, detection, headers, iocs, msg
 from phishtrace.models import Analysis, Attachment, Header, HtmlFacts, Metadata, UrlInfo
-from phishtrace.textutil import clean
+from phishtrace.textutil import clean, recover_8bit
 
 MAX_MESSAGE_BYTES = 25 * 1024 * 1024
 MAX_HEADER_BYTES = 256 * 1024
@@ -146,7 +146,11 @@ def analyze(data: bytes) -> Analysis:
 
     def values(name: str) -> list[str]:
         # Raw values, so that encoded display names cannot inject extra addresses.
-        return [" ".join(str(v).split())[:4000] for k, v in raw_headers if k.lower() == name]
+        return [
+            " ".join(recover_8bit(str(v)).split())[:4000]
+            for k, v in raw_headers
+            if k.lower() == name
+        ]
 
     def first(name: str) -> str | None:
         found = [h.value for h in header_list if h.name.lower() == name]
@@ -154,6 +158,11 @@ def analyze(data: bytes) -> Analysis:
 
     sender = headers.parse_addresses(values("from")[:1])
     return_path = headers.parse_addresses(values("return-path")[:1])
+    if values("from") and not (sender and sender[0].address):
+        recovered = headers.recover_address(values("from")[0])
+        if recovered:
+            sender = [recovered]
+            walker.warn("The From header is malformed; the address was read from its brackets.")
     meta = Metadata(
         subject=first("subject") or "",
         date=first("date"),
