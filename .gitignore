@@ -73,3 +73,5 @@ results*.json
 *.7z
 *.tgz
 *.tar.gz
+
+/CLAUDE.md

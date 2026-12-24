@@ -128,7 +128,6 @@ Restart the backend after editing `.env`. Check each provider's terms before usi
 - [Real-world benchmark](docs/REAL_WORLD_BENCHMARK.md) and [parser diagnostics](docs/PARSER_DIAGNOSTICS.md)
 - [Final handover](docs/FINAL_HANDOVER.md)
 - [Changelog](CHANGELOG.md)
-- [Development instructions](CLAUDE.md)
 
 ## Limitations
 
